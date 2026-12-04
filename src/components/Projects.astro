@@ -117,9 +117,40 @@ const MODULE_ACCENTS: Record<
                           </p>
                         </div>
                       </div>
-                      <time class="inline-flex items-center px-3 py-1 text-xs font-medium rounded-full bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-800/70 flex-shrink-0">
-                        Sept 2024 – {date}
-                      </time>
+                      <div class="flex flex-wrap items-center gap-2.5 flex-shrink-0">
+                        {current.liveUrl && (
+                          <a
+                            href={current.liveUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold text-white bg-gradient-to-r from-indigo-600 via-sky-600 to-emerald-600 hover:from-indigo-500 hover:via-sky-500 hover:to-emerald-500 shadow-md shadow-indigo-500/25 hover:shadow-lg hover:shadow-indigo-500/35 hover:-translate-y-0.5 transition-all duration-200 ring-1 ring-white/20"
+                          >
+                            <span class="relative flex h-2 w-2">
+                              <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-300 opacity-85" />
+                              <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-200" />
+                            </span>
+                            Launch Web App
+                            <svg
+                              xmlns="http://www.w3.org/2000/svg"
+                              class="size-3.5"
+                              viewBox="0 0 24 24"
+                              stroke-width="2.3"
+                              stroke="currentColor"
+                              fill="none"
+                              stroke-linecap="round"
+                              stroke-linejoin="round"
+                            >
+                              <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+                              <path d="M12 6h-6a2 2 0 0 0 -2 2v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2 -2v-6" />
+                              <path d="M11 13l9 -9" />
+                              <path d="M15 4h5v5" />
+                            </svg>
+                          </a>
+                        )}
+                        <time class="inline-flex items-center px-3 py-1 text-xs font-medium rounded-full bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-800/70">
+                          Sept 2024 – {date}
+                        </time>
+                      </div>
                     </div>
 
                     <!-- Evolution Tree -->
@@ -250,42 +281,72 @@ const MODULE_ACCENTS: Record<
                             </p>
 
                             <div class="flex flex-wrap items-center gap-2.5">
-                              {current.primaryLinks.map((item) => (
-                                <LinkButton href={item.href}>
-                                  {item.kind === "github" && (
-                                    <GitHub class="size-4" />
-                                  )}
-                                  {item.kind === "docs" && (
-                                    <Link class="size-4" />
-                                  )}
-                                  {item.kind === "pypi" && (
-                                    <MAIL class="size-4" />
-                                  )}
-                                  {item.kind === "external" && (
+                              {current.primaryLinks.map((item) =>
+                                item.kind === "live" ? (
+                                  <a
+                                    href={item.href}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    class="inline-flex items-center justify-center gap-2 px-4 py-2 text-sm font-bold text-white rounded-xl bg-gradient-to-r from-indigo-600 via-sky-600 to-emerald-600 hover:from-indigo-500 hover:via-sky-500 hover:to-emerald-500 shadow-md shadow-indigo-500/25 hover:shadow-lg hover:shadow-indigo-500/35 hover:-translate-y-0.5 transition-all duration-200 ring-1 ring-white/20"
+                                  >
+                                    <span class="relative flex h-2.5 w-2.5">
+                                      <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-300 opacity-85" />
+                                      <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-200" />
+                                    </span>
+                                    {item.label}
                                     <svg
                                       xmlns="http://www.w3.org/2000/svg"
                                       class="size-4"
                                       viewBox="0 0 24 24"
-                                      stroke-width="2"
+                                      stroke-width="2.3"
                                       stroke="currentColor"
                                       fill="none"
                                       stroke-linecap="round"
                                       stroke-linejoin="round"
                                     >
-                                      <path
-                                        stroke="none"
-                                        d="M0 0h24v24H0z"
-                                        fill="none"
-                                      />
-                                      <path d="M12 3l8 4.5l0 9l-8 4.5l-8 -4.5l0 -9l8 -4.5" />
-                                      <path d="M12 12l8 -4.5" />
-                                      <path d="M12 12l0 9" />
-                                      <path d="M12 12l-8 -4.5" />
+                                      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+                                      <path d="M12 6h-6a2 2 0 0 0 -2 2v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2 -2v-6" />
+                                      <path d="M11 13l9 -9" />
+                                      <path d="M15 4h5v5" />
                                     </svg>
-                                  )}
-                                  {item.label}
-                                </LinkButton>
-                              ))}
+                                  </a>
+                                ) : (
+                                  <LinkButton href={item.href}>
+                                    {item.kind === "github" && (
+                                      <GitHub class="size-4" />
+                                    )}
+                                    {item.kind === "docs" && (
+                                      <Link class="size-4" />
+                                    )}
+                                    {item.kind === "pypi" && (
+                                      <MAIL class="size-4" />
+                                    )}
+                                    {item.kind === "external" && (
+                                      <svg
+                                        xmlns="http://www.w3.org/2000/svg"
+                                        class="size-4"
+                                        viewBox="0 0 24 24"
+                                        stroke-width="2"
+                                        stroke="currentColor"
+                                        fill="none"
+                                        stroke-linecap="round"
+                                        stroke-linejoin="round"
+                                      >
+                                        <path
+                                          stroke="none"
+                                          d="M0 0h24v24H0z"
+                                          fill="none"
+                                        />
+                                        <path d="M12 3l8 4.5l0 9l-8 4.5l-8 -4.5l0 -9l8 -4.5" />
+                                        <path d="M12 12l8 -4.5" />
+                                        <path d="M12 12l0 9" />
+                                        <path d="M12 12l-8 -4.5" />
+                                      </svg>
+                                    )}
+                                    {item.label}
+                                  </LinkButton>
+                                )
+                              )}
                             </div>
                           </div>
                         </div>
@@ -406,25 +467,37 @@ const MODULE_ACCENTS: Record<
 
                               <div class="flex flex-wrap items-center justify-between gap-2 pt-2.5 border-t border-zinc-100 dark:border-zinc-800/80">
                                 <div class="flex flex-wrap items-center gap-1.5">
-                                  {mod.links.map((item) => (
-                                    <a
-                                      href={item.href}
-                                      target="_blank"
-                                      rel="noopener noreferrer"
-                                      class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[11px] font-medium bg-zinc-50 dark:bg-zinc-800/80 text-zinc-700 dark:text-zinc-200 border border-zinc-200 dark:border-zinc-700/80 hover:bg-zinc-900 hover:text-white hover:border-zinc-900 dark:hover:bg-zinc-100 dark:hover:text-zinc-900 dark:hover:border-zinc-100 transition"
-                                    >
-                                      {item.kind === "github" && (
-                                        <GitHub class="size-3" />
-                                      )}
-                                      {item.kind === "docs" && (
-                                        <Link class="size-3" />
-                                      )}
-                                      {item.kind === "pypi" && (
-                                        <MAIL class="size-3" />
-                                      )}
-                                      {item.label}
-                                    </a>
-                                  ))}
+                                  {mod.links.map((item) =>
+                                    item.kind === "live" ? (
+                                      <a
+                                        href={item.href}
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-[11px] font-bold text-white bg-gradient-to-r from-indigo-600 to-emerald-600 hover:from-indigo-500 hover:to-emerald-500 shadow-xs transition"
+                                      >
+                                        <span class="h-1.5 w-1.5 rounded-full bg-emerald-200" />
+                                        {item.label}
+                                      </a>
+                                    ) : (
+                                      <a
+                                        href={item.href}
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[11px] font-medium bg-zinc-50 dark:bg-zinc-800/80 text-zinc-700 dark:text-zinc-200 border border-zinc-200 dark:border-zinc-700/80 hover:bg-zinc-900 hover:text-white hover:border-zinc-900 dark:hover:bg-zinc-100 dark:hover:text-zinc-900 dark:hover:border-zinc-100 transition"
+                                      >
+                                        {item.kind === "github" && (
+                                          <GitHub class="size-3" />
+                                        )}
+                                        {item.kind === "docs" && (
+                                          <Link class="size-3" />
+                                        )}
+                                        {item.kind === "pypi" && (
+                                          <MAIL class="size-3" />
+                                        )}
+                                        {item.label}
+                                      </a>
+                                    )
+                                  )}
                                 </div>
 
                                 {mod.installHint && (

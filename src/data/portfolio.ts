@@ -57,7 +57,7 @@ export type ProjectTagKey =
 export interface ProjectModuleLink {
   label: string
   href: string
-  kind: "github" | "docs" | "pypi" | "external"
+  kind: "live" | "github" | "docs" | "pypi" | "external"
 }
 
 export interface ProjectEcosystemNode {
@@ -92,6 +92,7 @@ export interface ProjectEvolution {
     subtitle: string
     description: string
     image: string
+    liveUrl?: string
     primaryLinks: ProjectModuleLink[]
     modules: ProjectEcosystemNode[]
   }
@@ -518,16 +519,16 @@ export const TECHNICAL_CERTIFICATIONS: CertificationEntry[] = [
 export const PROJECT_ITEMS: ProjectEntry[] = [
   {
     id: "proj-saes",
-    date: "November 2026",
+    date: "December 2026",
     shortLabel: "SAES 2.0",
     title: "SAES — Stochastic Algorithm Evaluation Suite",
     shortSummary:
-      "Multi-repo statistical evaluation ecosystem (v2.0): PyPI library & FastAPI server, React/Tauri Studio UI, tool-calling AI statistical consultant, and Claude Code agent skills — evolved from SAES v1.0.",
+      "Multi-repo statistical evaluation ecosystem (v2.4.0): PyPI library & FastAPI server with built-in Pareto/EAF plugin, live multi-user Web App & Tauri v2 Desktop Studio, zero-LLM-math AI consultant, and drift-tested agent skills.",
     description:
-      "Open-source scientific ecosystem for frequentist, exact Bayesian, equivalence (TOST), sensitivity (MDES), and Dolan–Moré meta-benchmark evaluation of stochastic algorithms.",
+      "Open-source, API-first scientific ecosystem for frequentist, blocked omnibus, exact Bayesian, equivalence (TOST), power/MDES, Dolan–Moré, and multi-objective Pareto/EAF evaluation of stochastic algorithms.",
     link: "https://saes-suite.github.io/saes/",
     github: "https://github.com/saes-suite",
-    preview: "https://pypi.org/project/saes/",
+    preview: "https://saes-web-truk3hwh5a-ew.a.run.app",
     image: "/projects/saes-v2-logo.svg",
     tagKeys: ["PYTHON", "NUMPY", "PANDAS", "Next"],
     evolution: {
@@ -559,15 +560,22 @@ export const PROJECT_ITEMS: ProjectEntry[] = [
         ],
       },
       current: {
-        version: "v2.0.0",
-        date: "November 2026",
-        status: "Active · Ecosystem",
+        version: "v2.4.0 · Bundle v1.4.0",
+        date: "December 2026",
+        status: "Active · Live Web App",
         title: "SAES 2.0 Ecosystem",
-        subtitle: "API-First Scientific Suite · 4 Coordinated Repositories + Tauri Desktop",
+        subtitle:
+          "API-First Scientific Suite · 4 Deployment Modes (PyPI · Local Docker · Public Web · Tauri Desktop)",
         description:
-          "Complete architectural evolution into an API-first evaluation platform combining rigorous frequentist & exact Bayesian inference, TOST equivalence, MDES sensitivity audits, 10 publication plotters, and SHA-256 FAIR reproducibility packs — accessible from Python, Web/Desktop UI, an agentic AI consultant, and Claude Code skills.",
+          "Three-tier API-first platform combining assumption-guarded frequentist & blocked omnibus tests, exact Bayesian models, TOST equivalence, MDES sensitivity, Dolan–Moré profiles, 10 dual-backend plotters, SHA-256 FAIR packs, 9 curated benchmarks, and a PEP entry_points Pareto/EAF plugin — available live online (multi-user Cloud Run), on PyPI, Docker, and native Tauri v2 Desktop.",
         image: "/projects/saes-v2-logo.svg",
+        liveUrl: "https://saes-web-truk3hwh5a-ew.a.run.app",
         primaryLinks: [
+          {
+            label: "Launch Web App",
+            href: "https://saes-web-truk3hwh5a-ew.a.run.app",
+            kind: "live",
+          },
           {
             label: "GitHub Org",
             href: "https://github.com/saes-suite",
@@ -584,7 +592,7 @@ export const PROJECT_ITEMS: ProjectEntry[] = [
             kind: "pypi",
           },
           {
-            label: "Desktop Executable",
+            label: "Desktop App",
             href: "https://github.com/saes-suite/saes-bundle/releases",
             kind: "external",
           },
@@ -593,11 +601,11 @@ export const PROJECT_ITEMS: ProjectEntry[] = [
           {
             id: "saes-core",
             name: "saes",
-            role: "Core Python Library & FastAPI Server",
-            version: "v2.0.0",
+            role: "Core Python Library, Plugins & FastAPI Server",
+            version: "v2.4.0",
             badge: "PyPI Package",
             description:
-              "Assumption-driven frequentist & exact Bayesian tests (Plackett–Luce, Benavoli simplex), 13 multiplicity corrections, TOST/MDES, 10 publication plots, LaTeX/PDF/DOCX tables, and REST API.",
+              "Assumption-guarded cell, post-hoc (13 p-adj: Shaffer, Bergmann–Hommel) & blocked omnibus tests (Friedman, Aligned-Ranks, Quade, RM-ANOVA), exact Bayesian models (Sign/Signed-Rank ROPE, Nadeau–Bengio t, Plackett–Luce), exact CIs, TOST/MDES, Dolan–Moré, 10 dual-backend plotters, 9 benchmarks, built-in Pareto/EAF plugin (ΔEAF, KS-EAF), FAIR packs & multi-user REST API.",
             accent: "indigo",
             icon: "python",
             installHint: "pip install saes",
@@ -622,14 +630,19 @@ export const PROJECT_ITEMS: ProjectEntry[] = [
           {
             id: "saes-ui",
             name: "saes-ui + Desktop",
-            role: "Web Workbench & Tauri v2 Desktop App",
-            version: "v0.4.1",
+            role: "Public Web App, Local Docker & Tauri v2 Desktop",
+            version: "v0.8.0",
             badge: "Web & Desktop UI",
             description:
-              "Thin-client React 18, TypeScript, and Plotly.js workbench for interactive CSV inspection, Post-Hoc Lab, Dolan–Moré profiles, and FAIR exports — also packaged as a native Tauri v2 desktop app & Docker stack.",
+              "Thin-client React 18, TypeScript & Plotly.js Studio (zero local math) with guided workspaces (Data Hub & CSV Repair, Explorer, Tables, Plots, Profiles, TOST, Pareto/EAF) and streaming Chat Drawer — deployed live on Cloud Run with isolated sessions, local Docker, and offline Tauri v2 Desktop.",
             accent: "sky",
             icon: "desktop",
             links: [
+              {
+                label: "Use Web App",
+                href: "https://saes-web-truk3hwh5a-ew.a.run.app",
+                kind: "live",
+              },
               {
                 label: "saes-ui",
                 href: "https://github.com/saes-suite/saes-ui",
@@ -645,11 +658,11 @@ export const PROJECT_ITEMS: ProjectEntry[] = [
           {
             id: "saes-ai",
             name: "saes-ai",
-            role: "Agentic Statistical Consultant & Streaming API",
-            version: "v0.4.1",
+            role: "Zero-LLM-Math Statistical Consultant & Stream API",
+            version: "v0.8.0",
             badge: "AI Consultant",
             description:
-              "Multi-provider LLM statistical assistant (local Ollama with model management, Anthropic Claude, OpenAI, Gemini) featuring native tool calling over SAES routines and live artifact streaming via FastAPI.",
+              "Deterministic tool-calling assistant executing in-process Python tools over SAES (zero fabricated math), with multi-provider routing (private offline Ollama, Anthropic, OpenAI, Gemini), live NDJSON artifact streaming, UI navigation, and managed/disabled web deployment modes.",
             accent: "emerald",
             icon: "ai",
             links: [
@@ -663,11 +676,11 @@ export const PROJECT_ITEMS: ProjectEntry[] = [
           {
             id: "saes-plugins",
             name: "saes-plugins",
-            role: "Claude Code Plugin & Cross-Agent Skills",
-            version: "v1.0.0",
-            badge: "Claude Plugin",
+            role: "Drift-Tested Agent Skills & Claude Code Plugin",
+            version: "v1.3.0",
+            badge: "Agent Skills",
             description:
-              "Official Claude Code plugin marketplace and SKILL.md suite (API, methodology, reporting) compatible with Claude Code, Antigravity, Cursor, Codex, and Gemini CLI.",
+              "Structured SKILL.md modules covering the SAES Python API, statistical methodology, visualization, and Pareto/EAF plugin with automated CI drift verification — compatible with Claude Code, Antigravity, Cursor, Codex, and Gemini CLI.",
             accent: "violet",
             icon: "plugin",
             installHint: "npx skills add saes-suite/saes-plugins",
