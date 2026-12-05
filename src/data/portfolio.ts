@@ -560,7 +560,7 @@ export const PROJECT_ITEMS: ProjectEntry[] = [
         ],
       },
       current: {
-        version: "v2.4.2 · Bundle v1.5.0",
+        version: "v2.4.2 · Bundle v1.5.1",
         date: "December 2026",
         status: "Active · Live Web App",
         title: "SAES 2.0 Ecosystem",
