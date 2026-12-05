@@ -523,7 +523,7 @@ export const PROJECT_ITEMS: ProjectEntry[] = [
     shortLabel: "SAES 2.0",
     title: "SAES — Stochastic Algorithm Evaluation Suite",
     shortSummary:
-      "Multi-repo statistical evaluation ecosystem (v2.4.0): PyPI library & FastAPI server with built-in Pareto/EAF plugin, live multi-user Web App & Tauri v2 Desktop Studio, zero-LLM-math AI consultant, and drift-tested agent skills.",
+      "Multi-repo statistical evaluation ecosystem (v2.4.2): PyPI library & FastAPI server with built-in Pareto/EAF plugin, live multi-user Web App & Tauri v2 Desktop Studio, zero-LLM-math AI consultant, and drift-tested agent skills.",
     description:
       "Open-source, API-first scientific ecosystem for frequentist, blocked omnibus, exact Bayesian, equivalence (TOST), power/MDES, Dolan–Moré, and multi-objective Pareto/EAF evaluation of stochastic algorithms.",
     link: "https://saes-suite.github.io/saes/",
@@ -544,7 +544,7 @@ export const PROJECT_ITEMS: ProjectEntry[] = [
         links: [
           {
             label: "Legacy Repo",
-            href: "https://github.com/jMetal/SAES",
+            href: "https://github.com/rorro6787/SAES_m",
             kind: "github",
           },
           {
@@ -560,7 +560,7 @@ export const PROJECT_ITEMS: ProjectEntry[] = [
         ],
       },
       current: {
-        version: "v2.4.0 · Bundle v1.4.0",
+        version: "v2.4.2 · Bundle v1.5.0",
         date: "December 2026",
         status: "Active · Live Web App",
         title: "SAES 2.0 Ecosystem",
@@ -602,7 +602,7 @@ export const PROJECT_ITEMS: ProjectEntry[] = [
             id: "saes-core",
             name: "saes",
             role: "Core Python Library, Plugins & FastAPI Server",
-            version: "v2.4.0",
+            version: "v2.4.2",
             badge: "PyPI Package",
             description:
               "Assumption-guarded cell, post-hoc (13 p-adj: Shaffer, Bergmann–Hommel) & blocked omnibus tests (Friedman, Aligned-Ranks, Quade, RM-ANOVA), exact Bayesian models (Sign/Signed-Rank ROPE, Nadeau–Bengio t, Plackett–Luce), exact CIs, TOST/MDES, Dolan–Moré, 10 dual-backend plotters, 9 benchmarks, built-in Pareto/EAF plugin (ΔEAF, KS-EAF), FAIR packs & multi-user REST API.",
@@ -631,7 +631,7 @@ export const PROJECT_ITEMS: ProjectEntry[] = [
             id: "saes-ui",
             name: "saes-ui + Desktop",
             role: "Public Web App, Local Docker & Tauri v2 Desktop",
-            version: "v0.8.0",
+            version: "v0.9.1",
             badge: "Web & Desktop UI",
             description:
               "Thin-client React 18, TypeScript & Plotly.js Studio (zero local math) with guided workspaces (Data Hub & CSV Repair, Explorer, Tables, Plots, Profiles, TOST, Pareto/EAF) and streaming Chat Drawer — deployed live on Cloud Run with isolated sessions, local Docker, and offline Tauri v2 Desktop.",
