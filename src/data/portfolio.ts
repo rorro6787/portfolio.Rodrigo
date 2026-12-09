@@ -528,7 +528,7 @@ export const PROJECT_ITEMS: ProjectEntry[] = [
       "Open-source, API-first scientific ecosystem for frequentist, blocked omnibus, exact Bayesian, equivalence (TOST), power/MDES, Dolan–Moré, and multi-objective Pareto/EAF evaluation of stochastic algorithms.",
     link: "https://saes-suite.github.io/saes/",
     github: "https://github.com/saes-suite",
-    preview: "https://saes-web-truk3hwh5a-ew.a.run.app",
+    preview: "https://khaos.uma.es/saes-web/",
     image: "/projects/saes-v2-logo.svg",
     tagKeys: ["PYTHON", "NUMPY", "PANDAS", "Next"],
     evolution: {
@@ -569,11 +569,11 @@ export const PROJECT_ITEMS: ProjectEntry[] = [
         description:
           "Three-tier API-first platform combining assumption-guarded frequentist & blocked omnibus tests, exact Bayesian models, TOST equivalence, MDES sensitivity, Dolan–Moré profiles, 10 dual-backend plotters, SHA-256 FAIR packs, 9 curated benchmarks, and a PEP entry_points Pareto/EAF plugin — available live online (multi-user Cloud Run), on PyPI, Docker, and native Tauri v2 Desktop.",
         image: "/projects/saes-v2-logo.svg",
-        liveUrl: "https://saes-web-truk3hwh5a-ew.a.run.app",
+        liveUrl: "https://khaos.uma.es/saes-web/",
         primaryLinks: [
           {
             label: "Launch Web App",
-            href: "https://saes-web-truk3hwh5a-ew.a.run.app",
+            href: "https://khaos.uma.es/saes-web/",
             kind: "live",
           },
           {
@@ -640,7 +640,7 @@ export const PROJECT_ITEMS: ProjectEntry[] = [
             links: [
               {
                 label: "Use Web App",
-                href: "https://saes-web-truk3hwh5a-ew.a.run.app",
+                href: "https://khaos.uma.es/saes-web/",
                 kind: "live",
               },
               {
