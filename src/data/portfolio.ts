@@ -549,7 +549,7 @@ export const PROJECT_ITEMS: ProjectEntry[] = [
           },
           {
             label: "v1 Docs",
-            href: "https://rorro6787.github.io/SAES_m/",
+            href: "https://saes-suite.github.io/saes-legacy/",
             kind: "docs",
           },
           {
