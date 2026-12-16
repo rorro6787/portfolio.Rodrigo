@@ -523,7 +523,7 @@ export const PROJECT_ITEMS: ProjectEntry[] = [
     shortLabel: "SAES 2.0",
     title: "SAES — Stochastic Algorithm Evaluation Suite",
     shortSummary:
-      "Multi-repo statistical evaluation ecosystem (v2.6.2): PyPI library & FastAPI server with built-in Pareto/EAF plugin, live multi-user Web App & Tauri v2 Desktop Studio, zero-LLM-math AI consultant, and drift-tested agent skills.",
+      "Multi-repo statistical evaluation ecosystem (v2.6.3): PyPI library & FastAPI server with built-in Pareto/EAF plugin, live multi-user Web App & Tauri v2 Desktop Studio, zero-LLM-math AI consultant, and drift-tested agent skills.",
     description:
       "Open-source, API-first scientific ecosystem for frequentist, blocked omnibus, exact Bayesian, equivalence (TOST), power/MDES, Dolan–Moré, and multi-objective Pareto/EAF evaluation of stochastic algorithms.",
     link: "https://saes-suite.github.io/saes/",
@@ -560,7 +560,7 @@ export const PROJECT_ITEMS: ProjectEntry[] = [
         ],
       },
       current: {
-        version: "v2.6.2 · Bundle v1.8.2",
+        version: "v2.6.3 · Studio v1.8.3",
         date: "December 2026",
         status: "Active · Live Web App",
         title: "SAES 2.0 Ecosystem",
