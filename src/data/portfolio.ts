@@ -593,7 +593,7 @@ export const PROJECT_ITEMS: ProjectEntry[] = [
           },
           {
             label: "Desktop App",
-            href: "https://github.com/saes-suite/saes-bundle/releases",
+            href: "https://github.com/saes-suite/saes-studio/releases",
             kind: "external",
           },
         ],
@@ -602,7 +602,7 @@ export const PROJECT_ITEMS: ProjectEntry[] = [
             id: "saes-core",
             name: "saes",
             role: "Core Python Library, Plugins & FastAPI Server",
-            version: "v2.6.2",
+            version: "v2.6.3",
             badge: "PyPI Package",
             description:
               "Assumption-guarded cell, post-hoc (13 p-adj: Shaffer, Bergmann–Hommel) & blocked omnibus tests (Friedman, Aligned-Ranks, Quade, RM-ANOVA), exact Bayesian models (Sign/Signed-Rank ROPE, Nadeau–Bengio t, Plackett–Luce), exact CIs, TOST/MDES, Dolan–Moré, 10 dual-backend plotters, 9 benchmarks, built-in Pareto/EAF plugin (ΔEAF, KS-EAF), FAIR packs & multi-user REST API.",
@@ -631,7 +631,7 @@ export const PROJECT_ITEMS: ProjectEntry[] = [
             id: "saes-ui",
             name: "saes-ui + Desktop",
             role: "Public Web App, Local Docker & Tauri v2 Desktop",
-            version: "v0.11.2",
+            version: "v0.11.3",
             badge: "Web & Desktop UI",
             description:
               "Thin-client React 18, TypeScript & Plotly.js Studio (zero local math) with guided workspaces (Data Hub & CSV Repair, Explorer, Tables, Plots, Profiles, TOST, Pareto/EAF) and streaming Chat Drawer — deployed live on Cloud Run with isolated sessions, local Docker, and offline Tauri v2 Desktop.",
@@ -649,8 +649,8 @@ export const PROJECT_ITEMS: ProjectEntry[] = [
                 kind: "github",
               },
               {
-                label: "saes-bundle",
-                href: "https://github.com/saes-suite/saes-bundle",
+                label: "saes-studio",
+                href: "https://github.com/saes-suite/saes-studio",
                 kind: "github",
               },
             ],
@@ -659,7 +659,7 @@ export const PROJECT_ITEMS: ProjectEntry[] = [
             id: "saes-ai",
             name: "saes-ai",
             role: "Zero-LLM-Math Statistical Consultant & Stream API",
-            version: "v0.10.2",
+            version: "v0.10.3",
             badge: "AI Consultant",
             description:
               "Deterministic tool-calling assistant executing in-process Python tools over SAES (zero fabricated math), with multi-provider routing (private offline Ollama, Anthropic, OpenAI, Gemini), live NDJSON artifact streaming, UI navigation, and managed/disabled web deployment modes.",
@@ -677,7 +677,7 @@ export const PROJECT_ITEMS: ProjectEntry[] = [
             id: "saes-plugins",
             name: "saes-plugins",
             role: "Drift-Tested Agent Skills & Claude Code Plugin",
-            version: "v1.4.2",
+            version: "v1.4.3",
             badge: "Agent Skills",
             description:
               "Structured SKILL.md modules covering the SAES Python API, statistical methodology, visualization, and Pareto/EAF plugin with automated CI drift verification — compatible with Claude Code, Antigravity, Cursor, Codex, and Gemini CLI.",
