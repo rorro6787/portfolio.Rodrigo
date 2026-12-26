@@ -239,6 +239,7 @@ interface TimelineMilestone {
   pct: number
   shortLabel: string
   title: string
+  staggerRow?: 0 | 1
 }
 
 const publicationMilestones: TimelineMilestone[] = PUBLICATION_ITEMS.map((pub) => {
@@ -338,6 +339,7 @@ const projectMilestones: TimelineMilestone[] = PROJECT_ITEMS.flatMap((proj) => {
 
   const idx = toMonthIndex(parseDate(proj.date))
   const actions: SummaryAction[] = []
+  if (proj.liveUrl) actions.push({ label: proj.liveLabel ?? "Launch Web App", href: proj.liveUrl })
   if (proj.github) actions.push({ label: "GitHub", href: proj.github })
   if (proj.preview) actions.push({ label: "PyPI", href: proj.preview })
   else if (proj.link) actions.push({ label: "Project link", href: proj.link })
@@ -368,6 +370,21 @@ const projectMilestones: TimelineMilestone[] = PROJECT_ITEMS.flatMap((proj) => {
 
   return milestones
 }).sort((a, b) => a.pct - b.pct)
+
+// Stagger project milestone pills onto 2 sub-rows when horizontally close (e.g. SAES 2.0 & TaxES in Dec 2026)
+let lastProjRow0Pct = -100
+let lastProjRow1Pct = -100
+let hasStaggeredProjects = false
+projectMilestones.forEach((m) => {
+  let row: 0 | 1 = 0
+  if (m.pct - lastProjRow0Pct < 10) {
+    row = m.pct - lastProjRow1Pct >= 10 ? 1 : m.pct - lastProjRow0Pct >= m.pct - lastProjRow1Pct ? 0 : 1
+  }
+  if (row === 1) hasStaggeredProjects = true
+  if (row === 0) lastProjRow0Pct = m.pct
+  else lastProjRow1Pct = m.pct
+  m.staggerRow = row
+})
 
 // Certifications & Language milestones clustered by month + kind
 interface CertMilestone {
@@ -727,7 +744,12 @@ const totalCerts = TECHNICAL_CERTIFICATIONS.length + LANGUAGE_CERTIFICATIONS.len
             <span class="w-2 h-2 rounded-full bg-indigo-500 flex-shrink-0" />
             <span>Projects</span>
           </div>
-          <div class="relative h-9 w-full rounded-lg bg-zinc-100 dark:bg-zinc-800/60">
+          <div
+            class:list={[
+              "relative w-full rounded-lg bg-zinc-100 dark:bg-zinc-800/60",
+              hasStaggeredProjects ? "h-16" : "h-9",
+            ]}
+          >
             {projectMilestones.map((item) => (
               <button
                 type="button"
@@ -735,9 +757,14 @@ const totalCerts = TECHNICAL_CERTIFICATIONS.length + LANGUAGE_CERTIFICATIONS.len
                 data-detail-key={item.key}
                 aria-expanded="false"
                 title={`${item.title} (${item.date})`}
-                style={`left: ${item.pct}%;`}
+                style={
+                  hasStaggeredProjects
+                    ? `left: ${item.pct}%; top: ${item.staggerRow === 1 ? "34px" : "6px"};`
+                    : `left: ${item.pct}%;`
+                }
                 class:list={[
-                  "timeline-trigger absolute top-1.5 bottom-1.5 px-2.5 rounded-full flex items-center gap-1.5 text-[11px] font-semibold transition-all duration-150 hover:scale-105 focus:scale-105 cursor-pointer shadow-sm whitespace-nowrap bg-indigo-600 text-white dark:bg-indigo-500",
+                  "timeline-trigger absolute px-2.5 rounded-full flex items-center gap-1.5 text-[11px] font-semibold transition-all duration-150 hover:scale-105 focus:scale-105 cursor-pointer shadow-sm whitespace-nowrap bg-indigo-600 text-white dark:bg-indigo-500",
+                  hasStaggeredProjects ? "h-6" : "top-1.5 bottom-1.5",
                   item.pct > 88 ? "-translate-x-3/4" : "-translate-x-1/2",
                 ]}
               >

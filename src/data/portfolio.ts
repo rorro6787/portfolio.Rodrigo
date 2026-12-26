@@ -47,6 +47,10 @@ export interface CertificationEntry {
 export type ProjectTagKey =
   | "Oracle"
   | "Next"
+  | "React"
+  | "TypeScript"
+  | "Tailwind CSS"
+  | "Vite"
   | "PYTHON"
   | "PYTORCH"
   | "NUMPY"
@@ -113,6 +117,8 @@ export interface ProjectEntry {
   link: string
   github: string
   preview?: string
+  liveUrl?: string
+  liveLabel?: string
   image: string
   tagKeys: ProjectTagKey[]
   evolution?: ProjectEvolution
@@ -695,6 +701,24 @@ export const PROJECT_ITEMS: ProjectEntry[] = [
         ],
       },
     },
+  },
+  {
+    id: "proj-taxes",
+    date: "December 2026",
+    shortLabel: "TaxES",
+    title: "TaxES — Spain 2027 Salary & Tax Simulator",
+    subtitle: "Interactive Web App · 19 Regions (IRPF & Foral), Social Security & Employer Cost",
+    badge: "Live Web App · React + TypeScript",
+    shortSummary:
+      "Client-side Spanish payroll and fiscal simulator for 2027 covering all 17 CCAA + Ceuta & Melilla (including Basque Country and Navarra foral regimes), Social Security (MEI & solidarity), per-benefit flexible compensation, INE salary percentiles, and employer cost.",
+    description:
+      "Precision client-side payroll and tax simulator for Spain (2027) supporting gross-to-net and net-to-gross calculations across all 19 territories — common regime, Ceuta & Melilla 60 % deduction, Canary Islands, and Basque Country & Navarra foral tariffs — alongside Social Security (MEI 1 % and solidarity brackets), per-benefit flexible remuneration, official INE salary percentiles, employer cost breakdowns, dark mode, native zoom, and browser-native ES/EN translation.",
+    link: "",
+    github: "https://github.com/rorro6787/TaxES",
+    liveUrl: "https://rorro6787.github.io/TaxES/",
+    liveLabel: "Use TaxES",
+    image: "/projects/taxes-logo.svg",
+    tagKeys: ["React", "TypeScript", "Tailwind CSS", "Vite"],
   },
   {
     id: "proj-nnd",

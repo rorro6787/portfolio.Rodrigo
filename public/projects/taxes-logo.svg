@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="taxes-bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0f172a" />
+      <stop offset="55%" stop-color="#0b1526" />
+      <stop offset="100%" stop-color="#064e3b" />
+    </linearGradient>
+    <linearGradient id="taxes-glow" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#10b981" stop-opacity="0.28" />
+      <stop offset="100%" stop-color="#34d399" stop-opacity="0" />
+    </linearGradient>
+    <linearGradient id="taxes-bar" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#10b981" />
+      <stop offset="65%" stop-color="#34d399" />
+      <stop offset="100%" stop-color="#38bdf8" />
+    </linearGradient>
+  </defs>
+
+  <!-- Rounded slate-900 card -->
+  <rect width="512" height="512" rx="96" fill="url(#taxes-bg)" />
+  <rect width="504" height="504" x="4" y="4" rx="92" fill="none" stroke="rgba(255,255,255,0.12)" stroke-width="4" />
+
+  <!-- Soft ambient emerald glow -->
+  <circle cx="385" cy="125" r="170" fill="url(#taxes-glow)" />
+
+  <!-- Subtle fiscal bracket bars in background -->
+  <g opacity="0.14">
+    <rect x="64" y="344" width="384" height="8" rx="4" fill="#94a3b8" />
+    <rect x="64" y="344" width="268" height="8" rx="4" fill="url(#taxes-bar)" />
+  </g>
+
+  <!-- Official TaxES Emblem (centered top) -->
+  <g transform="translate(156, 76)">
+    <rect width="200" height="200" rx="48" fill="#0f172a" stroke="#1e293b" stroke-width="4" />
+    <path d="M50 56H150V79.5H112.5V147H87.5V79.5H50V56Z" fill="#FFFFFF" />
+    <rect x="122" y="122" width="28" height="25" rx="12.5" fill="#10B981" />
+  </g>
+
+  <!-- Wordmark: TaxES -->
+  <text
+    x="256"
+    y="328"
+    font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif"
+    font-size="56"
+    font-weight="800"
+    text-anchor="middle"
+    letter-spacing="-1"
+  >
+    <tspan fill="#f8fafc">Tax</tspan><tspan fill="#10b981">ES</tspan>
+  </text>
+
+  <!-- 2027 pill badge -->
+  <g transform="translate(168, 376)">
+    <rect width="176" height="36" rx="18" fill="rgba(16, 185, 129, 0.16)" stroke="rgba(52, 211, 153, 0.45)" stroke-width="2" />
+    <text
+      x="88"
+      y="24"
+      font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif"
+      font-size="18"
+      font-weight="700"
+      fill="#6ee7b7"
+      text-anchor="middle"
+      letter-spacing="1.5"
+    >
+      SPAIN · 2027
+    </text>
+  </g>
+</svg>
