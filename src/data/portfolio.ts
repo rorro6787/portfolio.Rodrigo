@@ -710,7 +710,7 @@ export const PROJECT_ITEMS: ProjectEntry[] = [
     shortLabel: "TaxES",
     title: "TaxES — Spain 2027 Salary & Tax Simulator",
     subtitle: "Interactive Web App · 19 Regions (IRPF & Foral), Social Security & Employer Cost",
-    version: "v1.2.0",
+    version: "v1.3.0",
     badge: "Live Web App · React + TypeScript",
     shortSummary:
       "Client-side Spanish payroll and fiscal simulator for 2027 covering all 17 CCAA + Ceuta & Melilla (including Basque Country and Navarra foral regimes), Social Security (MEI & solidarity), per-benefit flexible compensation, INE salary percentiles, and employer cost.",
