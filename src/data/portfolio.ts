@@ -731,6 +731,7 @@ export const PROJECT_ITEMS: ProjectEntry[] = [
     shortLabel: "NND",
     title: "NND — 3-D MRI Lesion Segmentation",
     subtitle: "Bachelor’s Thesis · YOLOv11 + nnUNet 3-D Consensus Ensemble",
+    version: "v0.2.0",
     badge: "BSc Thesis · PyPI Package",
     installHint: "pip install nnd",
     docLabel: "Thesis PDF",
