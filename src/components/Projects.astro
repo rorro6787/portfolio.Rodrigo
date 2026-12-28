@@ -62,9 +62,11 @@ const MODULE_ACCENTS: Record<
           image,
           title,
           subtitle,
+          version,
           badge,
           installHint,
           docLabel,
+          releasesUrl,
           description,
           link,
           github,
@@ -547,12 +549,17 @@ const MODULE_ACCENTS: Record<
                       </div>
 
                       <div class="flex-1 min-w-0">
-                        {(badge || installHint) && (
+                        {(badge || version || installHint) && (
                           <div class="flex flex-wrap items-center gap-2 mb-2.5">
                             {badge && (
                               <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-indigo-50 dark:bg-indigo-950/70 text-indigo-700 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-800/70">
                                 <span class="w-1.5 h-1.5 rounded-full bg-indigo-500" />
                                 {badge}
+                              </span>
+                            )}
+                            {version && (
+                              <span class="px-2 py-0.5 rounded-md text-[11px] font-mono font-medium bg-indigo-100/80 dark:bg-indigo-900/50 text-indigo-800 dark:text-indigo-200">
+                                {version}
                               </span>
                             )}
                             {installHint && (
@@ -609,6 +616,26 @@ const MODULE_ACCENTS: Record<
                             <LinkButton href={link}>
                               <Link class="size-4" />
                               {docLabel ?? "Docs"}
+                            </LinkButton>
+                          )}
+
+                          {releasesUrl && (
+                            <LinkButton href={releasesUrl}>
+                              <svg
+                                xmlns="http://www.w3.org/2000/svg"
+                                class="size-4"
+                                viewBox="0 0 24 24"
+                                stroke-width="2"
+                                stroke="currentColor"
+                                fill="none"
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                              >
+                                <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+                                <path d="M7.5 7.5m-1 0a1 1 0 1 0 2 0a1 1 0 1 0 -2 0" />
+                                <path d="M3 6v5.172a2 2 0 0 0 .586 1.414l7.71 7.71a2.41 2.41 0 0 0 3.408 0l5.592 -5.592a2.41 2.41 0 0 0 0 -3.408l-7.71 -7.71a2 2 0 0 0 -1.414 -.586h-5.172a3 3 0 0 0 -3 3z" />
+                              </svg>
+                              Releases
                             </LinkButton>
                           )}
 
