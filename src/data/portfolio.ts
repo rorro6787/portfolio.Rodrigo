@@ -355,6 +355,14 @@ export const LANGUAGE_CERTIFICATIONS: CertificationEntry[] = [
 
 export const TECHNICAL_CERTIFICATIONS: CertificationEntry[] = [
   {
+    date: "December 2026",
+    title: "DP-900: Microsoft Azure Data Fundamentals",
+    company: "Microsoft",
+    shortSummary:
+      "Core data concepts, relational & NoSQL databases, data warehousing, and analytics on Microsoft Azure.",
+    link: "https://www.credly.com/badges/5dd948ca-4f3e-4d8d-b579-73a53cdb9d8b",
+  },
+  {
     date: "April 2026",
     title: "Introduction to agent skills",
     company: "Anthropic",
